@@ -1,8 +1,8 @@
 // POST /api/aviso — "Me avise quando abrir" (pop-up da página inicial).
 // Repassa nome e WhatsApp para um Formulário Google, que grava em uma planilha no Drive da escola.
 // O ID e os campos abaixo são públicos (os mesmos que aparecem no formulário aberto).
-const FORM_ID = '';
-const CAMPOS = { nome: '', whatsapp: '', evento: '' };
+const FORM_ID = '1FAIpQLSfN_Bfh5P3ikBRGx6WBLpPL78U8m8R8CxzPg60Tu23Oudrn2w';
+const CAMPOS = { nome: 'entry.1646024741', whatsapp: 'entry.2141587961', evento: 'entry.575194979' };
 
 export async function onRequestPost({ request }) {
   if (!FORM_ID) return json({ error: 'Inscrição indisponível no momento' }, 503);
@@ -25,12 +25,20 @@ export async function onRequestPost({ request }) {
   body.set(CAMPOS.whatsapp, '(' + fone.slice(0, 2) + ') ' + fone.slice(2, -4) + '-' + fone.slice(-4));
   body.set(CAMPOS.evento, v('evento').replace(/^[=+\-@\s]+/, ''));
   try {
-    const r = await fetch('https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse', { method: 'POST', body, redirect: 'manual' });
-    if (r.status !== 200) throw new Error('status ' + r.status);
+    let status = await enviar(body);
+    // "Evento" é múltipla escolha: se o nome não estiver entre as opções, o Google recusa (400)
+    // sem gravar nada. Nesse caso, grava a inscrição sem o evento em vez de perdê-la.
+    if (status === 400) { body.delete(CAMPOS.evento); status = await enviar(body); }
+    if (status !== 200) throw new Error('status ' + status);
   } catch (e) {
     return json({ error: 'Não foi possível registrar agora' }, 502);
   }
   return json({ ok: true });
+}
+
+async function enviar(body) {
+  const r = await fetch('https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse', { method: 'POST', body, redirect: 'manual' });
+  return r.status;
 }
 
 function json(obj, status = 200) {
