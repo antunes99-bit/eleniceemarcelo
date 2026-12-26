@@ -40,6 +40,13 @@
       "data": "20 a 29 de janeiro de 2027",
       "categoria": "evento",
       "texto": "Salve a data! Em breve, programação completa.\n\nInformações pelo WhatsApp (53) 98112-4459."
+    },
+    {
+      "imagem": "/uploads/recesso-2026-2027.jpeg",
+      "titulo": "Faremos uma pausa!",
+      "data": "20/12/2026 a 19/01/2027",
+      "categoria": "data_importante",
+      "texto": "Nossa escola estará em recesso de 20/12/2026 a 19/01/2027.\n\nRetornamos em 20/01/2027!\n\nBoas festas e até breve!\n\nCom carinho,\nElenice e Marcelo"
     }
   ]
 }
