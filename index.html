@@ -755,6 +755,29 @@ lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLB();});
 
 /* ===== Mural & Agenda ===== */
+/* Agenda do ano: próximos eventos primeiro; os que já passaram vão para o fim. A data é texto livre
+   ("20 a 29/01/2027", "28/02", "Novembro"); sem ano, vale o ano atual, ou o próximo se o mês passou há mais de seis meses. */
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function periodo(txt,hoje){
+  const t=(txt||'').toLowerCase(), dm=[...t.matchAll(/(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?/g)];
+  let d1,m1,d2,m2,ano;
+  if(dm.length){
+    const u=dm[dm.length-1]; m1=+dm[0][2]; m2=+u[2]; d2=+u[1];
+    d1=+t.match(/\d{1,2}/)[0]; ano=u[3];
+  }else{
+    const m=t.match(/\b(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*/); if(!m)return null;
+    m1=m2=MESES.indexOf(m[1])+1; const ds=(t.slice(0,m.index).match(/\d{1,2}/g)||[]);
+    d1=ds.length?+ds[0]:1; d2=ds.length?+ds[ds.length-1]:31; ano=(t.match(/\b20\d{2}\b/)||[])[0];
+  }
+  let a=ano?(+ano<100?2000+ +ano:+ano):hoje.getFullYear();
+  if(!ano){const dif=m2-1-hoje.getMonth(); if(dif<-6)a++;}
+  return {ini:new Date(m1>m2?a-1:a,m1-1,d1),fim:new Date(a,m2-1,d2,23,59,59)};
+}
+function ordenaAgenda(itens){
+  const hoje=new Date();
+  return (itens||[]).map((it,i)=>{const p=periodo(it.data,hoje);return {it,i,g:p?(p.fim<hoje?1:0):2,t:p?+p.ini:0};})
+    .sort((a,b)=>a.g-b.g||(a.g===1?b.t-a.t:a.t-b.t)||a.i-b.i).map(x=>x.it);
+}
 function renderAno(itens){
   const box=$('tab-ano');
   if(!itens||!itens.length){box.innerHTML='<div class="empty">A programação do ano será publicada em breve.</div>';return;}
@@ -899,7 +922,7 @@ async function load(){
   INFO=await getJSON('content/info.json',FALLBACK_INFO);
   bindInfo(); initGallery();
   showAviso(await getJSON('content/popup.json',null));
-  renderAno(rev((await getJSON('content/agenda_ano.json',{itens:[]})).itens));
+  renderAno(ordenaAgenda((await getJSON('content/agenda_ano.json',{itens:[]})).itens));
   renderRecados(rev((await getJSON('content/mural.json',{itens:[]})).itens));
   renderFds(rev((await getJSON('content/agenda_fds.json',{itens:[]})).itens));
   focusRecado();
