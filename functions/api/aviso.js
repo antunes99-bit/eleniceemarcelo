@@ -1,0 +1,38 @@
+// POST /api/aviso — "Me avise quando abrir" (pop-up da página inicial).
+// Repassa nome e WhatsApp para um Formulário Google, que grava em uma planilha no Drive da escola.
+// O ID e os campos abaixo são públicos (os mesmos que aparecem no formulário aberto).
+const FORM_ID = '';
+const CAMPOS = { nome: '', whatsapp: '', evento: '' };
+
+export async function onRequestPost({ request }) {
+  if (!FORM_ID) return json({ error: 'Inscrição indisponível no momento' }, 503);
+  let f;
+  try { f = await request.formData(); } catch (e) { return json({ error: 'Dados inválidos' }, 400); }
+  const v = k => ('' + (f.get(k) || '')).trim().slice(0, 120);
+
+  // honeypot: campo invisível que humanos não preenchem
+  if (v('site')) return json({ ok: true });
+
+  // sem = + - @ no início, para a planilha nunca interpretar o texto como fórmula
+  const nome = v('nome').replace(/^[=+\-@\s]+/, '');
+  let fone = v('whatsapp').replace(/\D/g, '');
+  if (fone.length > 11 && fone.startsWith('55')) fone = fone.slice(2);
+  if (nome.length < 2) return json({ error: 'Informe seu nome' }, 400);
+  if (fone.length < 10 || fone.length > 11) return json({ error: 'Informe um WhatsApp válido com DDD' }, 400);
+
+  const body = new URLSearchParams();
+  body.set(CAMPOS.nome, nome);
+  body.set(CAMPOS.whatsapp, '(' + fone.slice(0, 2) + ') ' + fone.slice(2, -4) + '-' + fone.slice(-4));
+  body.set(CAMPOS.evento, v('evento').replace(/^[=+\-@\s]+/, ''));
+  try {
+    const r = await fetch('https://docs.google.com/forms/d/e/' + FORM_ID + '/formResponse', { method: 'POST', body, redirect: 'manual' });
+    if (r.status !== 200) throw new Error('status ' + r.status);
+  } catch (e) {
+    return json({ error: 'Não foi possível registrar agora' }, 502);
+  }
+  return json({ ok: true });
+}
+
+function json(obj, status = 200) {
+  return new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+}

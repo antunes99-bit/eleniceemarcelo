@@ -331,6 +331,17 @@
   .aviso-data{font-weight:700;margin:0 0 .8rem}
   .aviso-txt{margin:0 0 1.5rem;white-space:pre-line}
   .aviso-btn{display:inline-block;background:var(--wine);color:#fff;font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px}
+  .aviso [hidden]{display:none!important}
+  button.aviso-btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+  .aviso-btn:disabled{opacity:.6;cursor:wait}
+  .aviso-form{display:grid;gap:.8rem;text-align:left}
+  .aviso-form label{font-weight:600;font-size:.95rem}
+  .aviso-form input{display:block;width:100%;box-sizing:border-box;margin-top:.25rem;padding:.75rem .9rem;border:1px solid #b9a5a8;border-radius:10px;font:inherit;font-size:1rem}
+  .aviso-form input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+  .aviso-form small{text-align:center;color:#6b5558}
+  .aviso-form .aviso-hp{position:absolute;left:-9999px;width:1px;height:1px}
+  .aviso-msg{margin:.8rem 0 0;font-weight:600}
+  .aviso-msg:empty{display:none}
   .aviso-btn:hover{background:var(--wine-dark)}
   .aviso-share{display:block;margin-top:.5rem;padding:.7rem;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
   .aviso-btn:focus-visible,.aviso-share:focus-visible,.aviso-x:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -341,7 +352,9 @@
     .aviso-img{width:100%;max-width:none;height:auto;max-height:calc(92vh - 150px);max-height:calc(92dvh - 150px)}
     .aviso-body{padding:1.4rem 1.2rem}
     .aviso-img~.aviso-body{padding:1rem 1rem .5rem}
-    .aviso-img~.aviso-body>:not(.aviso-btn):not(.aviso-share){display:none}
+    .aviso:not(.form-aberto) .aviso-img~.aviso-body>:not(.aviso-btn):not(.aviso-share){display:none}
+    .form-aberto .aviso-img{display:none}
+    .form-aberto .aviso-img~.aviso-body{padding:3.4rem 1.2rem 1rem}
   }
 </style>
 </head>
@@ -834,9 +847,29 @@ function showAviso(p){
   add('h2','',p.titulo,b);
   if(p.data)add('p','aviso-data',p.data,b);
   if(p.texto)add('p','aviso-txt',p.texto,b);
-  const a=add('a','aviso-btn',p.botao||'Me avise quando abrir',b);
-  a.href='https://wa.me/'+(INFO.whatsapp||FALLBACK_INFO.whatsapp||'')+'?text='+encodeURIComponent(p.mensagem||INFO.whatsapp_msg||'Olá!');
-  a.target='_blank'; a.rel='noopener'; a.addEventListener('click',()=>d.close());
+  const wa='https://wa.me/'+(INFO.whatsapp||FALLBACK_INFO.whatsapp||'')+'?text='+encodeURIComponent(p.mensagem||INFO.whatsapp_msg||'Olá!');
+  const a=add('button','aviso-btn',p.botao||'Me avise quando abrir',b); a.type='button';
+  const fm=add('form','aviso-form','',b); fm.hidden=true;
+  const campo=(rot,nome,tipo,auto)=>{const l=add('label','',rot,fm),i=add('input','','',l);i.name=nome;i.type=tipo;i.autocomplete=auto;i.required=true;i.maxLength=120;return i;};
+  const nome=campo('Seu nome','nome','text','name'), fone=campo('WhatsApp com DDD','whatsapp','tel','tel');
+  const hp=add('input','aviso-hp','',fm); hp.name='site'; hp.tabIndex=-1; hp.autocomplete='off'; hp.setAttribute('aria-hidden','true');
+  const ok=add('button','aviso-btn','Quero ser avisado',fm);
+  add('small','','Usaremos seus dados só para avisar sobre este evento.',fm);
+  const msg=add('p','aviso-msg','',b); msg.setAttribute('role','status');
+  a.onclick=()=>{d.classList.add('form-aberto');a.hidden=true;fm.hidden=false;nome.focus();};
+  fm.onsubmit=async e=>{
+    e.preventDefault(); msg.textContent='';
+    const n=fone.value.replace(/\D/g,'');
+    if(n.length<10){msg.textContent='Informe um WhatsApp válido com DDD.';fone.focus();return;}
+    ok.disabled=true; ok.textContent='Enviando…';
+    const fd=new FormData(fm); fd.append('evento',p.titulo);
+    let res={},falha=false;
+    try{const r=await fetch('/api/aviso',{method:'POST',body:fd});res=await r.json();falha=!r.ok&&r.status!==400;}catch(err){falha=true;}
+    if(res.ok){fm.hidden=true;msg.textContent='Pronto, '+nome.value.trim().split(' ')[0]+'! Avisaremos você pelo WhatsApp quando as inscrições abrirem.';return;}
+    ok.disabled=false; ok.textContent='Quero ser avisado';
+    if(falha){msg.textContent='Não foi possível registrar agora. ';const l=add('a','','Peça o aviso pelo WhatsApp',msg);l.href=wa;l.target='_blank';l.rel='noopener';}
+    else msg.textContent=res.error||'Confira os dados e tente de novo.';
+  };
   if(p.compartilhar){
     const s=add('a','aviso-share',p.compartilhar,b);
     const msg='*'+p.titulo+'*'+(p.data?'\n'+p.data:'')+'\n\nEscola de dança Elenice & Marcelo:\n'+location.origin+(p.link||'/');
