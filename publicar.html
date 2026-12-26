@@ -282,7 +282,7 @@ async function api(modo,fields){
 async function loadAlbums(){
   const box=$('albumList');
   try{
-    const r=await fetch('/api/galeria?cb='+Date.now(),{cache:'no-store'});
+    const r=await fetch('/api/galeria?todos=1&cb='+Date.now(),{cache:'no-store'});
     const data=await r.json();
     // categorias personalizadas entram no seletor e nos rótulos
     Object.assign(CATLBL,data.categorias||{});

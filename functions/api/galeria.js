@@ -2,6 +2,9 @@
 // Na primeira chamada, migra o acervo antigo (content/gallery.json) para álbuns por categoria.
 const CATS = { destaque:'Destaque', alunos:'Alunos', eventos:'Eventos', aulas:'Aulas', praticas:'Práticas', apresentacoes:'Apresentações', coreografias:'Coreografias', festivais:'Festivais' };
 
+// Álbuns fora do ar (continuam guardados e aparecem em /publicar, que pede ?todos=1).
+const OCULTOS = ['agenda-mscl7jd1']; // calendário da Agenda 2026
+
 export async function onRequestGet(context) {
   const { env, request } = context;
   const bucket = env.GALERIA;
@@ -18,6 +21,9 @@ export async function onRequestGet(context) {
     } else if (!index) {
       index = { albums: [] }; // não persiste vazio — tenta de novo na próxima
     }
+  }
+  if (!new URL(request.url).searchParams.has('todos')) {
+    index = { ...index, albums: index.albums.filter(a => !OCULTOS.includes(a.id)) };
   }
   return json(index, 200, { 'cache-control': 'public, max-age=60' });
 }
