@@ -10,13 +10,23 @@ export async function onRequestGet(context){
   const slug = params.slug;
   const siteName = 'Escola de Dança Elenice & Marcelo';
   const siteImg = origin + '/uploads/Fotocard%20Sambapel.jpg';
+  let dest = origin + '/?recado=' + encodeURIComponent(slug) + '#mural';
   let title = siteName, desc = 'Dança de salão em Pelotas/RS. Não precisa ter par.', img = siteImg;
   try{
     const r = await fetch(origin + '/content/mural.json', { cf: { cacheTtl: 60 } });
     if(r.ok){
       const data = await r.json();
       const itens = (data && data.itens) || [];
-      const it = itens.find(x => slugify(x.titulo) === slug);
+      let it = itens.find(x => slugify(x.titulo) === slug);
+      if(!it){
+        // não é recado do mural: procura na Agenda do ano
+        const a = await fetch(origin + '/content/agenda_ano.json', { cf: { cacheTtl: 60 } });
+        const ev = a.ok && ((await a.json()).itens || []).find(x => slugify(x.titulo) === slug);
+        if(ev){
+          it = { titulo: ev.titulo, texto: [ev.data, ev.descricao].filter(Boolean).join(' · '), imagem: ev.imagem };
+          dest = origin + '/?evento=' + encodeURIComponent(slug) + '#mural';
+        }
+      }
       if(it){
         title = it.titulo || siteName;
         desc = (it.texto || it.data || desc).toString().replace(/\s+/g,' ').trim().slice(0,170);
@@ -26,7 +36,6 @@ export async function onRequestGet(context){
       }
     }
   }catch(e){}
-  const dest = origin + '/?recado=' + encodeURIComponent(slug) + '#mural';
   const html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width, initial-scale=1">'
     + '<title>'+esc(title)+'</title>'

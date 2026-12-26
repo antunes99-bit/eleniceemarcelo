@@ -253,7 +253,7 @@
   .recado .share .wa:hover{background:#1da851}
   .recado .share .cp{background:var(--cream-2);color:var(--wine)}
   .recado .share .cp:hover{background:var(--gold-soft)}
-  .recado.flash{animation:recadoFlash 2.7s ease}
+  .recado.flash,.tl-item.flash{animation:recadoFlash 2.7s ease}
   @keyframes recadoFlash{0%,100%{box-shadow:var(--shadow)}12%,55%{box-shadow:0 0 0 3px var(--gold),0 14px 40px -10px rgba(199,154,75,.7)}}
   .tag{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:.22rem .7rem;border-radius:999px}
   .recado .data{font-size:.78rem;color:var(--muted);font-weight:600}
@@ -268,6 +268,8 @@
   .fds-item p{color:var(--muted);font-size:.93rem}
   .salvar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:.85rem}
   .salvar b{flex-basis:100%}
+  .salvar a.wpp{background:#128c4a}
+  .tl-main{min-width:0}
   .salvar a{padding:.4rem .85rem;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;white-space:nowrap}
   .fds-item a.link,.tl-item a.link{color:var(--wine);font-weight:700;font-size:.85rem}
 
@@ -963,14 +965,15 @@ function salvar(it){
   const ini=new Date(it.inicio+':00-03:00'), fim=new Date(+ini+3600e3); if(!(fim>new Date()))return '';
   const utc=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
   const q=new URLSearchParams({action:'TEMPLATE',text:it.titulo,dates:utc(ini)+'/'+utc(fim),details:it.descricao+(it.link?'\n'+it.link:'')});
-  return '<div class="salvar"><b>Salve na sua agenda:</b> <a href="/api/evento?e='+slugify(it.titulo)+'">iPhone ou Outlook</a> <a href="https://calendar.google.com/calendar/render?'+esc(q.toString())+'" target="_blank" rel="noopener">Google Agenda</a></div>';
+  return '<div class="salvar"><b>Salve na sua agenda:</b> <a href="/api/evento?e='+slugify(it.titulo)+'">iPhone ou Outlook</a> <a href="https://calendar.google.com/calendar/render?'+esc(q.toString())+'" target="_blank" rel="noopener">Google Agenda</a></div>'+
+    '<div class="salvar"><a class="wpp" href="https://wa.me/?text='+encodeURIComponent('*'+it.titulo+'*\n'+it.data+'\n\n'+it.descricao+'\n\n'+location.origin+'/e/'+slugify(it.titulo))+'" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp">Compartilhar</a></div>';
 }
 function renderAno(itens){
   const box=$('tab-ano');
   if(!itens||!itens.length){box.innerHTML='<div class="empty">A programação do ano será publicada em breve.</div>';return;}
   box.innerHTML='<div class="timeline">'+itens.map(it=>{
     const thumb=it.imagem?'<img class="tl-thumb" src="'+it.imagem+'" alt="'+esc(it.titulo)+'" data-img="'+it.imagem+'" title="Clique para ampliar">':'';
-    return '<div class="tl-item"><div class="tl-main"><span class="data">'+esc(it.data)+'</span><h4>'+esc(it.titulo)+'</h4><p>'+esc(it.descricao)+'</p>'+(/^https:\/\//.test(it.link||'')?'<a class="link" href="'+esc(it.link).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+esc(it.link_texto||'Saiba mais')+' ↗</a>':'')+salvar(it)+'</div>'+thumb+'</div>';
+    return '<div class="tl-item" id="a-'+slugify(it.titulo)+'"><div class="tl-main"><span class="data">'+esc(it.data)+'</span><h4>'+esc(it.titulo)+'</h4><p>'+esc(it.descricao)+'</p>'+(/^https:\/\//.test(it.link||'')?'<a class="link" href="'+esc(it.link).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+esc(it.link_texto||'Saiba mais')+' ↗</a>':'')+salvar(it)+'</div>'+thumb+'</div>';
   }).join('')+'</div>';
   box.querySelectorAll('.tl-thumb').forEach(img=>img.onclick=()=>openImg(img.dataset.img,img.alt));
 }
@@ -1004,6 +1007,14 @@ function focusRecado(){
   const go=()=>{ const el=document.getElementById('r-'+slug); if(!el){const m=document.getElementById('mural'); if(m)m.scrollIntoView({behavior:'smooth',block:'start'}); return;} el.scrollIntoView({behavior:'smooth',block:'center'}); if(!flashed){flashed=true; el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),3200);} };
   [400,1200,2400,3600].forEach(t=>setTimeout(go,t));
   window.addEventListener('load',()=>setTimeout(go,300));
+}
+/* link de evento da Agenda do ano (/e/<slug> leva a ?evento=<slug>): abre a aba e destaca o evento */
+function focusEvento(){
+  const slug=new URLSearchParams(location.search).get('evento'), el=slug&&document.getElementById('a-'+slug);
+  if(!el)return;
+  document.querySelector('#muralTabs button[data-tab="ano"]').click();
+  el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),5000);
+  [400,1200,2400].forEach(t=>setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),t));
 }
 function renderFds(itens){
   const box=$('tab-fds');
@@ -1043,7 +1054,7 @@ audioEl.onpause=audioEl.onended=()=>{mfTxt.textContent='Ouça nossa música';mfI
 function showAviso(p){
   if(!p||!p.ativo||!p.titulo)return;
   const rec=new URLSearchParams(location.search).get('recado');
-  if(rec&&rec!==slugify(p.titulo))return; // veio pelo link de outro recado
+  if(rec&&rec!==slugify(p.titulo)||new URLSearchParams(location.search).get('evento'))return; // veio pelo link de outro recado ou evento
   const n=new Date(), hoje=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
   if(p.exibir_ate&&hoje>p.exibir_ate)return;
   const key='aviso:'+p.titulo+'|'+(p.data||'');
@@ -1113,6 +1124,7 @@ async function load(){
   renderRecados(rev((await getJSON('content/mural.json',{itens:[]})).itens));
   renderFds(rev((await getJSON('content/agenda_fds.json',{itens:[]})).itens));
   focusRecado();
+  focusEvento();
 }
 load();
 </script>
