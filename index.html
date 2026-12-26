@@ -267,7 +267,7 @@
   .fds-item .local{color:var(--gold);font-weight:700;font-size:.85rem;margin:.15rem 0}
   .fds-item p{color:var(--muted);font-size:.93rem}
   .salvar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:.85rem}
-  .salvar b{flex-basis:100%}
+  .salvar b,.salvar small{flex-basis:100%}
   .salvar a.wpp{background:#128c4a}
   .tl-main{min-width:0}
   .salvar a{padding:.4rem .85rem;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;white-space:nowrap}
@@ -787,6 +787,7 @@
   <div class="lb-cap" id="lbCap"></div>
 </div>
 
+<script src="/calendario.js"></script>
 <script>
 /* ===== Conteúdo padrão (fallback) ===== */
 const FALLBACK_GALLERY=[
@@ -965,7 +966,8 @@ function salvar(it){
   const ini=new Date(it.inicio+':00-03:00'), fim=new Date(+ini+3600e3); if(!(fim>new Date()))return '';
   const utc=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
   const q=new URLSearchParams({action:'TEMPLATE',text:it.titulo,dates:utc(ini)+'/'+utc(fim),details:it.descricao+(it.link?'\n'+it.link:'')});
-  return '<div class="salvar"><b>Salve na sua agenda:</b> <a href="/api/evento?e='+slugify(it.titulo)+'">iPhone ou Outlook</a> <a href="https://calendar.google.com/calendar/render?'+esc(q.toString())+'" target="_blank" rel="noopener">Google Agenda</a></div>'+
+  const o=opcoesAgenda('/api/evento?e='+slugify(it.titulo),'https://calendar.google.com/calendar/render?'+q);
+  return '<div class="salvar"><b>Salve na sua agenda:</b> '+o.botoes.map(b=>'<a href="'+esc(b.href).replace(/"/g,'&quot;')+'"'+(b.href.startsWith('https:')?' target="_blank" rel="noopener"':'')+'>'+b.texto+'</a>').join(' ')+(o.aviso?'<small>'+o.aviso+'</small>':'')+'</div>'+
     '<div class="salvar"><a class="wpp" href="https://wa.me/?text='+encodeURIComponent('*'+it.titulo+'*\n'+it.data+'\n\n'+it.descricao+'\n\n'+location.origin+'/'+(it.atalho||'e/'+slugify(it.titulo)))+'" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp">Compartilhar</a></div>';
 }
 function renderAno(itens){

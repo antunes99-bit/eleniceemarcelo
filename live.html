@@ -26,6 +26,7 @@
   .p{background:#6e1d2c;color:#fff}
   .i{border:2px solid #6e1d2c;color:#6e1d2c}
   .o{display:inline-block;margin-top:16px;color:#6e1d2c;font-size:.92rem}
+  .o[hidden]{display:none}
   .b:focus-visible,.o:focus-visible{outline:3px solid #c79a4b;outline-offset:3px}
 </style>
 </head>
@@ -37,15 +38,17 @@
     <p class="q">Domingo, 27/12/2026, às 20h</p>
     <a class="b p" id="salvar" href="/api/evento?e=live-de-lancamento-das-oficinas-de-janeiro">Salvar na minha agenda</a>
     <a class="b i" href="https://www.instagram.com/stories/eleniceemarcelo/">Abrir o Instagram da escola</a>
-    <a class="o" id="outro" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Live+de+Lan%C3%A7amento+das+Oficinas+de+Janeiro&amp;dates=20261227T230000Z%2F20261228T000000Z&amp;details=No+Instagram+da+escola%3A+https%3A%2F%2Fwww.instagram.com%2Fstories%2Feleniceemarcelo%2F">Prefiro o Google Agenda</a>
+    <a class="o" id="outro" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Live+de+Lan%C3%A7amento+das+Oficinas+de+Janeiro&amp;dates=20261227T230000Z%2F20261228T000000Z&amp;details=Domingo%2C+27%2F12%2C+%C3%A0s+20h%2C+no+Instagram+da+escola%3A+https%3A%2F%2Fwww.instagram.com%2Fstories%2Feleniceemarcelo%2F">Prefiro o Google Agenda</a>
+    <p id="aviso" style="margin-top:12px;font-size:.9rem"></p>
   </div>
 </main>
+<script src="/calendario.js"></script>
 <script>
-/* iPhone, iPad e Mac: arquivo de calendário. Android e outros: Google Agenda no botão principal. */
 (function(){
-  if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))return;
-  const s=document.getElementById('salvar'), o=document.getElementById('outro'), ics=s.href;
-  s.href=o.href; o.href=ics; o.textContent='Prefiro outro calendário (Outlook, Apple)';
+  const s=document.getElementById('salvar'), o=document.getElementById('outro'), r=opcoesAgenda(s.href,o.href);
+  s.href=r.botoes[0].href;
+  if(r.botoes[1]){o.href=r.botoes[1].href;o.textContent='Prefiro outro calendário (Outlook, Apple)';}else o.hidden=true;
+  if(r.aviso)document.getElementById('aviso').textContent=r.aviso;
 })();
 </script>
 </body>
