@@ -45,6 +45,42 @@ content:
             label: "Usar como capa da pasta (categoria)"
             type: boolean
 
+  - name: popup
+    label: "Pop-up da página inicial"
+    type: file
+    path: content/popup.json
+    fields:
+      - name: ativo
+        label: "Mostrar o pop-up?"
+        type: boolean
+      - name: titulo
+        label: "Título"
+        type: string
+      - name: data
+        label: "Data / quando (texto livre)"
+        type: string
+      - name: texto
+        label: "Texto"
+        type: text
+      - name: imagem
+        label: "Imagem / cartaz (opcional)"
+        type: image
+      - name: botao
+        label: "Texto do botão"
+        type: string
+      - name: mensagem
+        label: "Mensagem pronta do WhatsApp"
+        type: text
+      - name: compartilhar
+        label: "Texto do link de compartilhar (vazio = não mostra)"
+        type: string
+      - name: link
+        label: "Endereço compartilhado (ex.: /e/oficinas-de-janeiro)"
+        type: string
+      - name: exibir_ate
+        label: "Mostrar até (depois some sozinho)"
+        type: date
+
   - name: mural_recados
     label: "Mural de recados"
     type: file

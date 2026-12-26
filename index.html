@@ -321,6 +321,28 @@
     .hero-logo{order:-1}
     .hero-logo img{width:160px}
   }
+  /* pop-up de aviso (content/popup.json) */
+  .aviso{border:0;padding:0;margin:auto;width:min(760px,92vw);max-height:92vh;max-height:92dvh;overflow:auto;border-radius:20px;background:#fff;color:#2b1a1d;box-shadow:0 30px 80px -20px #000}
+  .aviso::backdrop{background:rgba(20,6,11,.78)}
+  .aviso-in{display:grid;grid-template-columns:auto 1fr;align-items:center}
+  .aviso-img{display:block;height:min(600px,84vh);width:auto;max-width:360px;object-fit:contain}
+  .aviso-body{padding:2.2rem 2rem;text-align:center}
+  .aviso-body h2{font-family:'Playfair Display',Georgia,serif;color:var(--wine);font-size:2rem;line-height:1.15;margin:0 0 .6rem}
+  .aviso-data{font-weight:700;margin:0 0 .8rem}
+  .aviso-txt{margin:0 0 1.5rem;white-space:pre-line}
+  .aviso-btn{display:inline-block;background:var(--wine);color:#fff;font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px}
+  .aviso-btn:hover{background:var(--wine-dark)}
+  .aviso-share{display:block;margin-top:.5rem;padding:.7rem;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .aviso-btn:focus-visible,.aviso-share:focus-visible,.aviso-x:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .aviso-x{position:absolute;top:10px;right:10px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:#2b1a1d;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+  @media(max-width:700px){
+    .aviso{width:min(380px,90vw)}
+    .aviso-in{grid-template-columns:1fr}
+    .aviso-img{width:100%;max-width:none;height:auto;max-height:calc(92vh - 150px);max-height:calc(92dvh - 150px)}
+    .aviso-body{padding:1.4rem 1.2rem}
+    .aviso-img~.aviso-body{padding:1rem 1rem .5rem}
+    .aviso-img~.aviso-body>:not(.aviso-btn):not(.aviso-share){display:none}
+  }
 </style>
 </head>
 <body>
@@ -792,6 +814,40 @@ mFloat.onclick=()=>{
 };
 audioEl.onpause=audioEl.onended=()=>{mfTxt.textContent='Ouça nossa música';mfIco.innerHTML=playIco;mFloat.classList.remove('playing');};
 
+/* ===== Pop-up de aviso (editável em content/popup.json) ===== */
+function showAviso(p){
+  if(!p||!p.ativo||!p.titulo)return;
+  const rec=new URLSearchParams(location.search).get('recado');
+  if(rec&&rec!==slugify(p.titulo))return; // veio pelo link de outro recado
+  const n=new Date(), hoje=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+  if(p.exibir_ate&&hoje>p.exibir_ate)return;
+  const key='aviso:'+p.titulo+'|'+(p.data||'');
+  try{if(sessionStorage.getItem(key))return;}catch(e){}
+  const d=document.createElement('dialog');
+  if(typeof d.showModal!=='function')return;
+  d.className='aviso'; d.setAttribute('aria-label',p.titulo);
+  const add=(tag,cls,txt,box)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt)el.textContent=txt;box.appendChild(el);return el;};
+  const x=add('button','aviso-x','×',d); x.type='button'; x.setAttribute('aria-label','Fechar aviso'); x.onclick=()=>d.close();
+  const box=add('div','aviso-in','',d);
+  if(p.imagem){const im=add('img','aviso-img','',box); im.src=p.imagem; im.alt=[p.titulo,p.data,p.texto].filter(Boolean).join('. ');}
+  const b=add('div','aviso-body','',box);
+  add('h2','',p.titulo,b);
+  if(p.data)add('p','aviso-data',p.data,b);
+  if(p.texto)add('p','aviso-txt',p.texto,b);
+  const a=add('a','aviso-btn',p.botao||'Me avise quando abrir',b);
+  a.href='https://wa.me/'+(INFO.whatsapp||FALLBACK_INFO.whatsapp||'')+'?text='+encodeURIComponent(p.mensagem||INFO.whatsapp_msg||'Olá!');
+  a.target='_blank'; a.rel='noopener'; a.addEventListener('click',()=>d.close());
+  if(p.compartilhar){
+    const s=add('a','aviso-share',p.compartilhar,b);
+    const msg='*'+p.titulo+'*'+(p.data?'\n'+p.data:'')+'\n\nEscola de dança Elenice & Marcelo:\n'+location.origin+(p.link||'/');
+    s.href='https://wa.me/?text='+encodeURIComponent(msg); s.target='_blank'; s.rel='noopener';
+  }
+  d.addEventListener('click',e=>{if(e.target===d)d.close();});
+  d.addEventListener('close',()=>{document.body.style.overflow='';d.remove();});
+  document.body.appendChild(d); d.showModal(); document.body.style.overflow='hidden';
+  try{sessionStorage.setItem(key,'1');}catch(e){}
+}
+
 /* ===== Carregar conteúdo ===== */
 async function getJSON(path,fallback){ try{const r=await fetch(path,{cache:'no-cache'});return await r.json();}catch(e){return fallback;} }
 async function load(){
@@ -807,6 +863,7 @@ async function load(){
   }
   INFO=await getJSON('content/info.json',FALLBACK_INFO);
   bindInfo(); initGallery();
+  showAviso(await getJSON('content/popup.json',null));
   renderAno(rev((await getJSON('content/agenda_ano.json',{itens:[]})).itens));
   renderRecados(rev((await getJSON('content/mural.json',{itens:[]})).itens));
   renderFds(rev((await getJSON('content/agenda_fds.json',{itens:[]})).itens));

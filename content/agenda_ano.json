@@ -104,6 +104,12 @@
       "data": "18 e 19/12",
       "titulo": "Eventos de encerramento",
       "descricao": "Com certificação para as turmas (Escola)."
+    },
+    {
+      "data": "20 a 29/01/2027",
+      "titulo": "Oficinas de Janeiro",
+      "descricao": "Salve a data! Em breve, programação completa.",
+      "imagem": "/uploads/oficinas-de-janeiro-2027.jpeg"
     }
   ]
 }
