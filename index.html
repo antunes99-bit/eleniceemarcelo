@@ -966,7 +966,7 @@ function salvar(it){
   const utc=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
   const q=new URLSearchParams({action:'TEMPLATE',text:it.titulo,dates:utc(ini)+'/'+utc(fim),details:it.descricao+(it.link?'\n'+it.link:'')});
   return '<div class="salvar"><b>Salve na sua agenda:</b> <a href="/api/evento?e='+slugify(it.titulo)+'">iPhone ou Outlook</a> <a href="https://calendar.google.com/calendar/render?'+esc(q.toString())+'" target="_blank" rel="noopener">Google Agenda</a></div>'+
-    '<div class="salvar"><a class="wpp" href="https://wa.me/?text='+encodeURIComponent('*'+it.titulo+'*\n'+it.data+'\n\n'+it.descricao+'\n\n'+location.origin+'/e/'+slugify(it.titulo))+'" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp">Compartilhar</a></div>';
+    '<div class="salvar"><a class="wpp" href="https://wa.me/?text='+encodeURIComponent('*'+it.titulo+'*\n'+it.data+'\n\n'+it.descricao+'\n\n'+location.origin+'/'+(it.atalho||'e/'+slugify(it.titulo)))+'" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp">Compartilhar</a></div>';
 }
 function renderAno(itens){
   const box=$('tab-ano');

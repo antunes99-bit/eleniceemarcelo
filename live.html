@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live de Lançamento das Oficinas de Janeiro | Elenice & Marcelo</title>
+<meta name="description" content="Domingo, 27/12, às 20h, no Instagram @eleniceemarcelo. Toque para salvar na sua agenda.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elenice & Marcelo · Dança de Salão">
+<meta property="og:title" content="Live de Lançamento das Oficinas de Janeiro">
+<meta property="og:description" content="Domingo, 27/12, às 20h, no Instagram @eleniceemarcelo. Toque para salvar na sua agenda.">
+<meta property="og:image" content="https://eleniceemarcelo.com.br/uploads/live-oficinas-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://eleniceemarcelo.com.br/live">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://eleniceemarcelo.com.br/live">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 20%,#7a2233,#3d0d18);color:#2a1c1f;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5}
+  main{width:min(420px,100%);background:#fff;border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 30px 70px -20px #000}
+  main img{display:block;width:100%;height:auto}
+  .c{padding:22px 22px 26px}
+  h1{font:700 1.45rem/1.2 'Playfair Display',Georgia,serif;color:#6e1d2c}
+  .q{margin:.5rem 0 1.2rem;font-weight:600}
+  .b{display:block;padding:1rem;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;margin-top:12px}
+  .p{background:#6e1d2c;color:#fff}
+  .i{border:2px solid #6e1d2c;color:#6e1d2c}
+  .o{display:inline-block;margin-top:16px;color:#6e1d2c;font-size:.92rem}
+  .b:focus-visible,.o:focus-visible{outline:3px solid #c79a4b;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <img src="/uploads/live-oficinas-previa.jpg" width="1200" height="630" alt="Live de Lançamento: agradecendo por um 2026 incrível e apresentando as Oficinas de Janeiro. Domingo, 27/12, às 20h, no Instagram.">
+  <div class="c">
+    <h1>Live de Lançamento das Oficinas de Janeiro</h1>
+    <p class="q">Domingo, 27/12/2026, às 20h</p>
+    <a class="b p" id="salvar" href="/api/evento?e=live-de-lancamento-das-oficinas-de-janeiro">Salvar na minha agenda</a>
+    <a class="b i" href="https://www.instagram.com/stories/eleniceemarcelo/">Abrir o Instagram da escola</a>
+    <a class="o" id="outro" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Live+de+Lan%C3%A7amento+das+Oficinas+de+Janeiro&amp;dates=20261227T230000Z%2F20261228T000000Z&amp;details=No+Instagram+da+escola%3A+https%3A%2F%2Fwww.instagram.com%2Fstories%2Feleniceemarcelo%2F">Prefiro o Google Agenda</a>
+  </div>
+</main>
+<script>
+/* iPhone, iPad e Mac: arquivo de calendário. Android e outros: Google Agenda no botão principal. */
+(function(){
+  if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))return;
+  const s=document.getElementById('salvar'), o=document.getElementById('outro'), ics=s.href;
+  s.href=o.href; o.href=ics; o.textContent='Prefiro outro calendário (Outlook, Apple)';
+})();
+</script>
+</body>
+</html>

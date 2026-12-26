@@ -150,6 +150,9 @@ content:
           - name: inicio
             label: "Início para o botão Salve na sua agenda (opcional, ex.: 2026-12-27T20:00)"
             type: string
+          - name: atalho
+            label: "Endereço curto para compartilhar (opcional; a página precisa existir no site, ex.: live)"
+            type: string
 
   - name: agenda_fds
     label: "Agenda final de semana"
