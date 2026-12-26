@@ -136,7 +136,7 @@ function coverTag(a){
   const isV=/\.(mp4|webm|ogg|m4v|mov)$/i.test(cov);
   return isV?'<video src="'+cov+'" muted playsinline preload="metadata"></video><span class="vidbadge"></span>':'<img src="'+cov+'" alt="'+esc(a.titulo)+'" loading="lazy">';
 }
-const CATORDER=['destaque','alunos','eventos','aulas','praticas','apresentacoes','coreografias','festivais'];
+const CATORDER=['baile-vermelho-branco','destaque','alunos','eventos','aulas','praticas','apresentacoes','coreografias','festivais'];
 function showCategories(){
   // nível 1: uma pasta por categoria
   const groups={};

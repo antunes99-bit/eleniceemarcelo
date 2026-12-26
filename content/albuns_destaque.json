@@ -1,0 +1,421 @@
+{
+ "categorias": {
+  "baile-vermelho-branco": "Baile Vermelho e Branco"
+ },
+ "albums": [
+  {
+   "id": "baile-vermelho-branco-2026",
+   "titulo": "Baile Vermelho e Branco 2026",
+   "categoria": "baile-vermelho-branco",
+   "criado": "2026-11-28T22:00:00-03:00",
+   "capa": "/uploads/baile-vermelho-branco-2026/img-5208.jpg",
+   "media": [
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5208.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5360.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4542.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5479.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4661.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5470.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5471.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5472.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4377.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4408.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4419.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4451.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4454.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4455.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4457.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4511.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4529.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4530.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4553.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4559.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4563.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4614.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4636.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4641.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4642.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4658.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4664.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4668.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4672.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4675.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4684.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4688.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4692.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4697.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4698.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4699.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4773.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4778.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4785.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4808.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4816.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4824.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4827.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4828.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4838.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4845.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4848.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4883.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4884.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4885.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4918.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4926.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4935.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4941.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4944.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4953.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4961.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4963.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4969.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4976.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4983.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4987.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-4998.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5006.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5022.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5024.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5032.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5037.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5056.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5071.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5112.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5117.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5358.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5366.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5627.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5629.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5631.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5658.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5660.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5661.jpg",
+     "legenda": "",
+     "video": false
+    },
+    {
+     "url": "/uploads/baile-vermelho-branco-2026/img-5476.jpg",
+     "legenda": "",
+     "video": false
+    }
+   ]
+  }
+ ]
+}

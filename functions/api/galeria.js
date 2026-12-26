@@ -23,7 +23,14 @@ export async function onRequestGet(context) {
     }
   }
   if (!new URL(request.url).searchParams.has('todos')) {
-    index = { ...index, albums: index.albums.filter(a => !OCULTOS.includes(a.id)) };
+    // álbuns em destaque ficam no repositório (content/albuns_destaque.json) e vão por último
+    // na lista, que o site exibe de trás para a frente: aparecem primeiro na galeria
+    const extra = await lerConteudo(context, '/content/albuns_destaque.json') || {};
+    index = {
+      ...index,
+      categorias: { ...(index.categorias || {}), ...(extra.categorias || {}) },
+      albums: [...index.albums.filter(a => !OCULTOS.includes(a.id)), ...(extra.albums || [])]
+    };
   }
   return json(index, 200, { 'cache-control': 'public, max-age=60' });
 }
@@ -33,6 +40,14 @@ async function readIndex(bucket) {
     const obj = await bucket.get('index.json');
     if (!obj) return null;
     return await obj.json();
+  } catch (e) { return null; }
+}
+
+async function lerConteudo({ request, env }, path) {
+  try {
+    const url = new URL(request.url).origin + path;
+    const r = env.ASSETS ? await env.ASSETS.fetch(new Request(url)) : await fetch(url);
+    return r.ok ? await r.json() : null;
   } catch (e) { return null; }
 }
 
