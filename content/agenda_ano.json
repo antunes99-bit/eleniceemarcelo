@@ -5,6 +5,12 @@
       "titulo": "Oficinas de Janeiro",
       "descricao": "Salve a data! Em breve, programação completa.",
       "imagem": "/uploads/oficinas-de-janeiro-2027.jpeg"
+    },
+    {
+      "data": "12 e 13/03/2027",
+      "titulo": "Festa Itinerante Irmãos de Samba — Edição Pelotas",
+      "descricao": "Sexta e sábado de imersão no samba de gafieira, pela primeira vez no Rio Grande do Sul. 1º lote aberto: full pass por R$ 197,00 até 31/12/2026. Informações pelo WhatsApp da escola: (53) 98112-4459.",
+      "imagem": "/uploads/irmaos-de-samba-pelotas-2027.jpg"
     }
   ]
 }
