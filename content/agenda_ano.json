@@ -1,6 +1,15 @@
 {
   "itens": [
     {
+      "data": "27/12/2026",
+      "titulo": "Live de Lançamento das Oficinas de Janeiro",
+      "descricao": "Domingo, às 20h, no Instagram da escola (@eleniceemarcelo). Um agradecimento por 2026 e a apresentação das Oficinas de Janeiro. Contamos com a sua presença!",
+      "imagem": "/uploads/live-oficinas-2026-12-27.jpg",
+      "link": "https://www.instagram.com/stories/eleniceemarcelo/",
+      "link_texto": "Ver no Instagram",
+      "inicio": "2026-12-27T20:00"
+    },
+    {
       "data": "20 a 29/01/2027",
       "titulo": "Oficinas de Janeiro",
       "descricao": "Salve a data! Em breve, programação completa.",

@@ -266,7 +266,10 @@
   .fds-item h4{font-family:Georgia,serif;color:var(--wine);font-size:1.15rem}
   .fds-item .local{color:var(--gold);font-weight:700;font-size:.85rem;margin:.15rem 0}
   .fds-item p{color:var(--muted);font-size:.93rem}
-  .fds-item a.link{color:var(--wine);font-weight:700;font-size:.85rem}
+  .salvar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:.85rem}
+  .salvar b{flex-basis:100%}
+  .salvar a{padding:.4rem .85rem;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;white-space:nowrap}
+  .fds-item a.link,.tl-item a.link{color:var(--wine);font-weight:700;font-size:.85rem}
 
   .depo{background:linear-gradient(180deg,var(--cream-2),var(--cream))}
   .google-badge{display:inline-flex;align-items:center;gap:.7rem;background:#fff;border:1px solid var(--cream-2);border-radius:999px;padding:.6rem 1.3rem;box-shadow:var(--shadow);font-weight:600;margin-bottom:8px;transition:.2s}
@@ -954,12 +957,20 @@ function ordenaAgenda(itens){
   return (itens||[]).map((it,i)=>{const p=periodo(it.data,hoje);return {it,i,g:p?(p.fim<hoje?1:0):2,t:p?+p.ini:0};})
     .sort((a,b)=>a.g-b.g||(a.g===1?b.t-a.t:a.t-b.t)||a.i-b.i).map(x=>x.it);
 }
+/* "Salve na sua agenda": só para eventos com "inicio" (AAAA-MM-DDTHH:MM, horário de Brasília); duração de 1 hora */
+function salvar(it){
+  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(it.inicio||''))return '';
+  const ini=new Date(it.inicio+':00-03:00'), fim=new Date(+ini+3600e3); if(!(fim>new Date()))return '';
+  const utc=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const q=new URLSearchParams({action:'TEMPLATE',text:it.titulo,dates:utc(ini)+'/'+utc(fim),details:it.descricao+(it.link?'\n'+it.link:'')});
+  return '<div class="salvar"><b>Salve na sua agenda:</b> <a href="/api/evento?e='+slugify(it.titulo)+'">iPhone ou Outlook</a> <a href="https://calendar.google.com/calendar/render?'+esc(q.toString())+'" target="_blank" rel="noopener">Google Agenda</a></div>';
+}
 function renderAno(itens){
   const box=$('tab-ano');
   if(!itens||!itens.length){box.innerHTML='<div class="empty">A programação do ano será publicada em breve.</div>';return;}
   box.innerHTML='<div class="timeline">'+itens.map(it=>{
     const thumb=it.imagem?'<img class="tl-thumb" src="'+it.imagem+'" alt="'+esc(it.titulo)+'" data-img="'+it.imagem+'" title="Clique para ampliar">':'';
-    return '<div class="tl-item"><div class="tl-main"><span class="data">'+esc(it.data)+'</span><h4>'+esc(it.titulo)+'</h4><p>'+esc(it.descricao)+'</p></div>'+thumb+'</div>';
+    return '<div class="tl-item"><div class="tl-main"><span class="data">'+esc(it.data)+'</span><h4>'+esc(it.titulo)+'</h4><p>'+esc(it.descricao)+'</p>'+(/^https:\/\//.test(it.link||'')?'<a class="link" href="'+esc(it.link).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+esc(it.link_texto||'Saiba mais')+' ↗</a>':'')+salvar(it)+'</div>'+thumb+'</div>';
   }).join('')+'</div>';
   box.querySelectorAll('.tl-thumb').forEach(img=>img.onclick=()=>openImg(img.dataset.img,img.alt));
 }

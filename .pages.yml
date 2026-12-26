@@ -141,6 +141,15 @@ content:
           - name: imagem
             label: "Imagem / cartaz (opcional) — clique abre em tela cheia"
             type: image
+          - name: link
+            label: "Link (opcional, começando com https://)"
+            type: string
+          - name: link_texto
+            label: "Texto do link (opcional; padrão: Saiba mais)"
+            type: string
+          - name: inicio
+            label: "Início para o botão Salve na sua agenda (opcional, ex.: 2026-12-27T20:00)"
+            type: string
 
   - name: agenda_fds
     label: "Agenda final de semana"
