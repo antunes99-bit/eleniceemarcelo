@@ -229,6 +229,9 @@ content:
       - name: google_reviews_url
         label: "Link das avaliações Google"
         type: string
+      - name: horarios_aviso
+        label: "Aviso no lugar da grade (apague o texto para a grade voltar)"
+        type: string
       - name: horarios
         label: "Grade de horários"
         type: object

@@ -197,6 +197,7 @@
   .turma .hora{display:inline-block;background:var(--cream-2);color:var(--wine);font-weight:700;padding:.25rem .8rem;border-radius:999px;font-size:.85rem;margin:.5rem 0}
   .turma .desc{color:var(--muted)}
   .turma .nivel{position:absolute;top:22px;right:22px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+  .grade-aviso{grid-column:1/-1;margin:0;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border-top:4px solid var(--gold);padding:44px 26px;text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:1.7rem;font-weight:700;color:var(--wine)}
   .grade-note{text-align:center;color:var(--muted);margin-top:22px;font-size:.92rem}
 
   /* ===== MURAL & AGENDA ===== */
@@ -619,10 +620,7 @@ const FALLBACK_INFO={
   whatsapp:'5553981124459', whatsapp_msg:'Olá! Quero agendar uma aula experimental.',
   instagram:'https://instagram.com/eleniceemarcelo', endereco:'Rua Dr. Cassiano, 446/1 — Pelotas/RS',
   hero_subtitulo:'', logo:'', foto_casal:'', google_reviews_url:'https://share.google/PAUOxVh3ByhZJk2cm',
-  horarios:[
-    {dia:'Segundas-feiras',hora:'19h30 — 21h00',nivel:'Iniciante',descricao:'Forró e Samba para iniciantes.'},
-    {dia:'Quintas-feiras',hora:'20h30 — 22h00',nivel:'Avançado',descricao:'Samba de Gafieira avançado.'}
-  ]
+  horarios_aviso:'Aguarde agenda 2027 em breve', horarios:[]
 };
 const CLS=['g1','g2','g3','g4','g5'];
 const camIcon='<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h3l2-2h8l2 2h3v12H3V7z"/><circle cx="12" cy="13" r="3.5"/></svg>';
@@ -673,7 +671,9 @@ function bindInfo(){
   else { const qg=document.querySelector('.quem .grid'); if(qg) qg.style.gridTemplateColumns='1fr'; }
   // grade de horários
   const grade=$('grade'); grade.innerHTML='';
-  (INFO.horarios||[]).forEach(t=>{
+  // com "horarios_aviso" preenchido, o aviso entra no lugar da grade (que continua salva no painel)
+  if(INFO.horarios_aviso) grade.innerHTML='<p class="grade-aviso">'+esc(INFO.horarios_aviso)+'</p>';
+  else (INFO.horarios||[]).forEach(t=>{
     const d=document.createElement('div'); d.className='turma';
     d.innerHTML='<span class="nivel">'+esc(t.nivel)+'</span><div class="dia">'+esc(t.dia)+'</div><span class="hora">'+esc(t.hora)+'</span><p class="desc">'+esc(t.descricao)+'</p>';
     grade.appendChild(d);
