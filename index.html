@@ -349,6 +349,47 @@
     .hero.festas .ferias-cel{display:block;font-weight:700;color:#fff;margin:0 0 1.3rem}
     .hero.festas .placa{width:min(290px,78vw);margin-top:6px}
   }
+  /* agradecimento + retrospectiva na TV antiga */
+  .obrigado{background:radial-gradient(circle at 50% 45%,rgba(199,154,75,.22),transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 26px,transparent 26px 52px),linear-gradient(#5d1826,#3d0d18);color:#fff;text-align:center;overflow:hidden}
+  .obrigado .eyebrow{color:var(--gold-soft)}
+  .obrigado h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:.4rem 0 1rem}
+  .obrigado .msg{max-width:680px;margin:0 auto 1rem;color:#f3e3dc;font-size:1.05rem}
+  .obrigado .assina{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--gold-soft)}
+  .tv{position:relative;width:min(760px,100%);margin:104px auto 0}
+  .tv-antena{position:absolute;left:50%;bottom:calc(100% - 4px);width:200px;height:96px;transform:translateX(-50%)}
+  .tv-antena i{position:absolute;bottom:0;left:50%;width:4px;height:100px;margin-left:-2px;border-radius:3px;background:linear-gradient(90deg,#8d8d8d,#f2f2f2,#7d7d7d);transform-origin:bottom;transform:rotate(-38deg)}
+  .tv-antena i+i{transform:rotate(38deg)}
+  .tv-antena i::before{content:"";position:absolute;top:-6px;left:-3px;width:10px;height:10px;border-radius:50%;background:#e9e9e9}
+  .tv-antena b{position:absolute;bottom:-6px;left:50%;width:74px;height:24px;margin-left:-37px;border-radius:40px 40px 0 0;background:#2a1512}
+  .tv-caixa{position:relative;display:grid;grid-template-columns:1fr 132px;gap:20px;padding:24px;border-radius:30px;background:repeating-linear-gradient(2deg,rgba(40,14,4,.16) 0 2px,transparent 2px 9px),linear-gradient(#a4622f,#7a4019 55%,#5d2e10);box-shadow:inset 0 2px 0 rgba(255,220,170,.45),inset 0 -8px 18px rgba(0,0,0,.35),0 34px 60px -24px #000}
+  .tv-moldura{padding:14px;border-radius:34px;background:linear-gradient(#1c1412,#33251f);box-shadow:inset 0 0 14px #000,0 0 0 3px #d2ab66}
+  .tv-tela{position:relative;aspect-ratio:4/3;border-radius:46% / 7%;overflow:hidden;background:#14080b;isolation:isolate}
+  .tv-tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+  .tv-tela::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 28% 12%,rgba(255,255,255,.2),transparent 36%),repeating-linear-gradient(rgba(0,0,0,.13) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
+  .tv-play{position:absolute;left:50%;bottom:13%;z-index:2;transform:translateX(-50%);white-space:nowrap;border:0;border-radius:999px;padding:.8rem 1.5rem;background:var(--gold);color:var(--wine-dark);font:700 1rem 'Segoe UI',system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+  .tv-play:hover{background:var(--gold-soft)}
+  .tv-play[hidden],.tv-acoes[hidden]{display:none!important}
+  .tv-painel{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 10px;border-radius:18px;background:linear-gradient(#e8d5ae,#c9ab74);box-shadow:inset 0 0 10px rgba(80,40,10,.5)}
+  .tv-botao{width:62px;height:62px;flex:none;border-radius:50%;background:linear-gradient(90deg,transparent 45%,#f0dcae 45% 55%,transparent 55%) 50% 14%/100% 42% no-repeat,radial-gradient(circle,#4b3327 0 55%,#241611 57%);box-shadow:0 4px 8px rgba(0,0,0,.45),0 0 0 3px #a27e42}
+  .tv-botao+.tv-botao{transform:rotate(55deg)}
+  .tv-som{flex:1;align-self:stretch;min-height:40px;border-radius:8px;background:repeating-linear-gradient(#4a3020 0 4px,#b7955c 4px 10px)}
+  .tv-marca{font:italic 700 .82rem 'Playfair Display',Georgia,serif;color:#5b2c12;line-height:1.1}
+  .tv-pes{display:flex;justify-content:space-between;padding:0 15%}
+  .tv-pes i{width:16px;height:46px;background:linear-gradient(90deg,#3c1c0a,#8a4c20);clip-path:polygon(0 0,100% 0,70% 100%,30% 100%);transform:rotate(10deg);transform-origin:top}
+  .tv-pes i+i{transform:rotate(-10deg)}
+  .tv-acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+  .tv-acoes button{border:1px solid rgba(255,255,255,.45);border-radius:999px;background:none;color:#fff;padding:.55rem 1.1rem;font:600 .9rem 'Segoe UI',system-ui,sans-serif;cursor:pointer}
+  .tv-acoes button:hover{background:rgba(255,255,255,.14)}
+  .obrigado button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media(max-width:860px){
+    .tv{margin-top:84px}
+    .tv-antena{transform:translateX(-50%) scale(.8);transform-origin:bottom}
+    .tv-caixa{grid-template-columns:1fr;gap:12px;padding:14px;border-radius:24px}
+    .tv-moldura{padding:9px;border-radius:24px}
+    .tv-painel{flex-direction:row;padding:9px 14px;gap:14px}
+    .tv-botao{width:38px;height:38px}
+    .tv-som{min-height:30px}
+  }
   /* pop-up de aviso (content/popup.json) */
   .aviso{border:0;padding:0;margin:auto;width:min(760px,92vw);max-height:92vh;max-height:92dvh;overflow:auto;border-radius:20px;background:#fff;color:#2b1a1d;box-shadow:0 30px 80px -20px #000}
   .aviso::backdrop{background:rgba(20,6,11,.78)}
@@ -483,6 +524,52 @@
     maior.style.width=maior.style.height=(a.height*1.85)+'px';
   };
   if(window.ResizeObserver){const ro=new ResizeObserver(centraliza);ro.observe(logo);ro.observe(h);}
+})();
+</script>
+
+<section class="obrigado" id="obrigado">
+  <div class="wrap">
+    <div class="eyebrow">Retrospectiva 2026</div>
+    <h2>Obrigado por dançar com a gente!</h2>
+    <p class="msg">A cada aluno que entrou no nosso estúdio este ano: obrigado pela confiança, pelas risadas e por cada passo dado com a gente. Foi um ano de casa nova, bailes, viagens e muitas amizades, e vocês fizeram tudo isso acontecer.</p>
+    <p class="msg">Sente-se no sofá, ligue a TV e reveja os momentos que vivemos juntos. Que 2027 tenha ainda mais música!</p>
+    <p class="assina">Elenice e Marcelo</p>
+    <div class="tv">
+      <div class="tv-antena" aria-hidden="true"><i></i><i></i><b></b></div>
+      <div class="tv-caixa">
+        <div class="tv-moldura"><div class="tv-tela">
+          <!-- para trocar a trilha, substitua o arquivo de vídeo (a música faz parte dele) -->
+          <video id="retroVideo" src="/uploads/retrospectiva-2026/retrospectiva-2026.mp4" poster="/uploads/retrospectiva-2026/capa.jpg" preload="none" playsinline aria-label="Vídeo com fotos da retrospectiva 2026"></video>
+          <button type="button" class="tv-play" id="retroPlay">▶ Ligar a TV</button>
+        </div></div>
+        <div class="tv-painel" aria-hidden="true"><span class="tv-botao"></span><span class="tv-botao"></span><span class="tv-som"></span><span class="tv-marca">Elenice &amp; Marcelo</span></div>
+      </div>
+      <div class="tv-pes" aria-hidden="true"><i></i><i></i></div>
+    </div>
+    <div class="tv-acoes" id="retroAcoes" hidden>
+      <button type="button" id="retroPausa">Pausar</button>
+      <button type="button" id="retroSom">Tirar o som</button>
+      <button type="button" id="retroCheia">Tela cheia</button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const g=id=>document.getElementById(id), v=g('retroVideo'), play=g('retroPlay'), pausa=g('retroPausa'), som=g('retroSom'), cheia=g('retroCheia');
+  const alterna=()=>{
+    if(!v.paused){v.pause();return;}
+    play.textContent='Sintonizando…';
+    v.play().catch(()=>{if(v.paused){play.hidden=false;play.textContent='▶ Tentar de novo';}});
+  };
+  play.onclick=v.onclick=pausa.onclick=alterna;
+  v.addEventListener('play',()=>{const m=g('musicAudio');if(m)m.pause();g('retroAcoes').hidden=false;pausa.textContent='Pausar';});
+  v.addEventListener('playing',()=>{play.hidden=true;});
+  v.addEventListener('pause',()=>{pausa.textContent='Continuar';});
+  v.addEventListener('ended',()=>{v.load();play.hidden=false;play.textContent='▶ Ver de novo';pausa.textContent='Ver de novo';});
+  som.onclick=()=>{v.muted=!v.muted;som.textContent=v.muted?'Ligar o som':'Tirar o som';};
+  if(!v.requestFullscreen&&!v.webkitEnterFullscreen)cheia.hidden=true;
+  cheia.onclick=()=>{if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});else v.webkitEnterFullscreen();};
+  document.addEventListener('DOMContentLoaded',()=>{const m=g('musicAudio');if(m)m.addEventListener('play',()=>v.pause());});
 })();
 </script>
 
