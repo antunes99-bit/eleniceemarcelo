@@ -12,7 +12,8 @@ function dobra(l){
 }
 const temInicio=x=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(x.inicio||'');
 export async function onRequestGet({request}){
-  const url=new URL(request.url), q=url.searchParams, slug=q.get('e')||'', aulas=(q.get('aulas')||'').split(',').filter(Boolean);
+  const url=new URL(request.url), q=url.searchParams, slug=q.get('e')||'', aulas=(q.get('aulas')||'').split(',').filter(Boolean)
+    .map(a=>a==='samba-iniciante'?'samba-de-gafieira':a); // nome antigo da aula de 20/01, para páginas abertas antes da troca
   const ler=async f=>(await fetch(url.origin+'/content/'+f,{cf:{cacheTtl:60}})).json();
   let eventos=[], nome=slug;
   try{
