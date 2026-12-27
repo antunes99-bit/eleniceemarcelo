@@ -7,35 +7,43 @@
   "aulas": [
     {
       "dia": "Qua 20/01",
-      "nome": "Samba iniciante"
+      "nome": "Samba iniciante",
+      "inicio": "2027-01-20T19:30"
     },
     {
       "dia": "Qui 21/01",
-      "nome": "Bachata"
+      "nome": "Bachata",
+      "inicio": "2027-01-21T19:30"
     },
     {
       "dia": "Sex 22/01",
-      "nome": "Salsa"
+      "nome": "Salsa",
+      "inicio": "2027-01-22T19:30"
     },
     {
       "dia": "Seg 25/01",
-      "nome": "Soltinho"
+      "nome": "Soltinho",
+      "inicio": "2027-01-25T19:30"
     },
     {
       "dia": "Ter 26/01",
-      "nome": "Sertanejo universitário"
+      "nome": "Sertanejo universitário",
+      "inicio": "2027-01-26T19:30"
     },
     {
       "dia": "Qua 27/01",
-      "nome": "Zouk"
+      "nome": "Zouk",
+      "inicio": "2027-01-27T19:30"
     },
     {
       "dia": "Qui 28/01",
-      "nome": "Forró Estilizado"
+      "nome": "Forró Estilizado",
+      "inicio": "2027-01-28T19:30"
     },
     {
       "dia": "Sex 29/01",
-      "nome": "Samba iniciados"
+      "nome": "Samba iniciados",
+      "inicio": "2027-01-29T19:30"
     }
   ],
   "confirmacao": "Marcelo e Elenice vão entrar em contato com você pelo WhatsApp para explicar os valores.",

@@ -427,6 +427,12 @@
   .inscr-ok h3{color:var(--wine);font-size:1.4rem;margin-bottom:.8rem;outline:0}
   .inscr-ok ul{list-style:none;margin:0 0 1rem;font-weight:600}
   .inscr-ok p{margin-bottom:1rem}
+  .inscr-ok li{display:flex;align-items:center;justify-content:center;gap:.8rem;padding:.15rem 0}
+  .inscr-ok li a{padding:.3rem .8rem;border-radius:999px;background:var(--wine);color:#fff;font-size:.85rem}
+  .inscr-ok .inscr-local{background:var(--cream-2);border-radius:12px;padding:.75rem .9rem}
+  .inscr-local b,.inscr-local span{display:block}
+  .inscr-ok .inscr-dica{font-size:.9rem;margin:.6rem 0}
+  .inscr-arq{display:inline-block;padding:.5rem;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
   .aviso-form .aviso-hp{position:absolute;left:-9999px;width:1px;height:1px}
   .aviso-msg{margin:.8rem 0 0;font-weight:600}
   .aviso-msg:empty{display:none}
@@ -1091,7 +1097,7 @@ function showAviso(p){
   add('h2','',p.titulo,b);
   if(p.data)add('p','aviso-data',p.data,b);
   if(p.texto)add('p','aviso-txt',p.texto,b);
-  if(p.aulas&&p.aulas.length){d.classList.add('form-aberto');montaInscricao(p,d,b,add,INFO.whatsapp||FALLBACK_INFO.whatsapp||'');}
+  if(p.aulas&&p.aulas.length){d.classList.add('form-aberto');montaInscricao(p,d,b,add,INFO.whatsapp||FALLBACK_INFO.whatsapp||'',INFO.endereco||'');}
   else formAviso();
   function formAviso(){
   const wa='https://wa.me/'+(INFO.whatsapp||FALLBACK_INFO.whatsapp||'')+'?text='+encodeURIComponent(p.mensagem||INFO.whatsapp_msg||'Olá!');

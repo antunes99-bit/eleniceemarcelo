@@ -82,6 +82,9 @@ content:
           - name: nome
             label: "Aula"
             type: string
+          - name: inicio
+            label: "Início, para gravar na agenda (ex.: 2027-01-20T19:30)"
+            type: string
       - name: confirmacao
         label: "Aviso depois da inscrição"
         type: text
