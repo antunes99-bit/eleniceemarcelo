@@ -1,7 +1,7 @@
 {
   "ativo": true,
   "titulo": "Oficinas de Janeiro",
-  "data": "Aulões 2027 · 20 a 29 de janeiro",
+  "data": "Aulões 2027 · 20 a 29 de janeiro, sempre às 19h30",
   "texto": "Escolha uma, várias ou todas as aulas.",
   "botao": "Quero me inscrever",
   "aulas": [
@@ -38,11 +38,7 @@
       "nome": "Samba iniciados"
     }
   ],
-  "valor_aula": "",
-  "valor_todas": "",
-  "pix_chave": "",
-  "pix_nome": "",
-  "pix_cidade": "Pelotas",
+  "confirmacao": "Marcelo e Elenice vão entrar em contato com você pelo WhatsApp para explicar os valores.",
   "mensagem": "Olá! Quero me inscrever nas Oficinas de Janeiro (20 a 29/01/2027).",
   "compartilhar": "Compartilhe com um amigo",
   "link": "/e/oficinas-de-janeiro",

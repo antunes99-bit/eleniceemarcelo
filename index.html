@@ -427,9 +427,6 @@
   .inscr-ok h3{color:var(--wine);font-size:1.4rem;margin-bottom:.8rem;outline:0}
   .inscr-ok ul{list-style:none;margin:0 0 1rem;font-weight:600}
   .inscr-ok p{margin-bottom:1rem}
-  .inscr-pix{background:var(--cream-2);border-radius:14px;padding:1rem;margin-bottom:1rem}
-  .inscr-pix img{width:190px;height:190px;image-rendering:pixelated;border-radius:8px}
-  .inscr-pix textarea{display:block;width:100%;margin:.8rem 0 .4rem;padding:.6rem;border:1px solid #b9a5a8;border-radius:10px;font:.8rem monospace;resize:none;word-break:break-all}
   .aviso-form .aviso-hp{position:absolute;left:-9999px;width:1px;height:1px}
   .aviso-msg{margin:.8rem 0 0;font-weight:600}
   .aviso-msg:empty{display:none}
@@ -445,7 +442,9 @@
     .aviso-img~.aviso-body{padding:1rem 1rem .5rem}
     .aviso:not(.form-aberto) .aviso-img~.aviso-body>:not(.aviso-btn):not(.aviso-share){display:none}
     .form-aberto .aviso-img{display:none}
-    .inscr .inscr-aulas{grid-template-columns:1fr}
+    .inscr .inscr-aulas{grid-template-columns:1fr;gap:.35rem}
+    .inscr .inscr-aulas label{padding:.42rem .7rem}
+    .form-aberto .aviso-txt:has(~.inscr){display:none}
     .aviso-in:not(:has(.aviso-img)) h2{font-size:1.55rem}
     .form-aberto .aviso-img~.aviso-body{padding:3.4rem 1.2rem 1rem}
   }
