@@ -1,11 +1,49 @@
 {
   "ativo": true,
   "titulo": "Oficinas de Janeiro",
-  "data": "20 a 29 de janeiro de 2027",
-  "texto": "Em breve, programação completa.\nQuer saber assim que as inscrições abrirem?",
-  "imagem": "/uploads/oficinas-de-janeiro-2027.jpeg",
-  "botao": "Me avise quando abrir",
-  "mensagem": "Olá! Quero me inscrever nas Oficinas de Janeiro (20 a 29/01/2027). Me avise quando as inscrições abrirem!",
+  "data": "Aulões 2027 · 20 a 29 de janeiro",
+  "texto": "Escolha uma, várias ou todas as aulas.",
+  "botao": "Quero me inscrever",
+  "aulas": [
+    {
+      "dia": "Qua 20/01",
+      "nome": "Samba iniciante"
+    },
+    {
+      "dia": "Qui 21/01",
+      "nome": "Bachata"
+    },
+    {
+      "dia": "Sex 22/01",
+      "nome": "Salsa"
+    },
+    {
+      "dia": "Seg 25/01",
+      "nome": "Soltinho"
+    },
+    {
+      "dia": "Ter 26/01",
+      "nome": "Sertanejo universitário"
+    },
+    {
+      "dia": "Qua 27/01",
+      "nome": "Zouk"
+    },
+    {
+      "dia": "Qui 28/01",
+      "nome": "Forró Estilizado"
+    },
+    {
+      "dia": "Sex 29/01",
+      "nome": "Samba iniciados"
+    }
+  ],
+  "valor_aula": "",
+  "valor_todas": "",
+  "pix_chave": "",
+  "pix_nome": "",
+  "pix_cidade": "Pelotas",
+  "mensagem": "Olá! Quero me inscrever nas Oficinas de Janeiro (20 a 29/01/2027).",
   "compartilhar": "Compartilhe com um amigo",
   "link": "/e/oficinas-de-janeiro",
   "exibir_ate": "2027-01-29"

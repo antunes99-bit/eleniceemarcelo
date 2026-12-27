@@ -399,6 +399,8 @@
   .aviso{border:0;padding:0;margin:auto;width:min(760px,92vw);max-height:92vh;max-height:92dvh;overflow:auto;border-radius:20px;background:#fff;color:#2b1a1d;box-shadow:0 30px 80px -20px #000}
   .aviso::backdrop{background:rgba(20,6,11,.78)}
   .aviso-in{display:grid;grid-template-columns:auto 1fr;align-items:center}
+  .aviso-in:not(:has(.aviso-img)){grid-template-columns:1fr}
+  .aviso-in:not(:has(.aviso-img)) h2{padding:0 40px}
   .aviso-img{display:block;height:min(600px,84vh);width:auto;max-width:360px;object-fit:contain}
   .aviso-body{padding:2.2rem 2rem;text-align:center}
   .aviso-body h2{font-family:'Playfair Display',Georgia,serif;color:var(--wine);font-size:2rem;line-height:1.15;margin:0 0 .6rem}
@@ -413,6 +415,21 @@
   .aviso-form input{display:block;width:100%;box-sizing:border-box;margin-top:.25rem;padding:.75rem .9rem;border:1px solid #b9a5a8;border-radius:10px;font:inherit;font-size:1rem}
   .aviso-form input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
   .aviso-form small{text-align:center;color:#6b5558}
+  .inscr .inscr-aulas{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .inscr legend{font-weight:700;margin-bottom:.5rem;padding:0}
+  .inscr .inscr-aulas label{display:flex;align-items:center;gap:.6rem;padding:.6rem .75rem;border:1px solid #d9c8b4;border-radius:12px;cursor:pointer;font-size:.95rem;line-height:1.25}
+  .inscr .inscr-aulas label.todas{grid-column:1/-1;background:var(--cream-2);border-color:var(--gold)}
+  .inscr .inscr-aulas label:has(:checked){border-color:var(--wine);background:#fbf1ee;box-shadow:inset 0 0 0 1px var(--wine)}
+  .inscr .inscr-aulas label b{flex:none;color:var(--wine);font-size:.82rem;white-space:nowrap}
+  .inscr .inscr-aulas input{width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:var(--wine)}
+  .inscr-total{font-weight:700;color:var(--wine);text-align:center;min-height:1.6em}
+  .inscr .aviso-msg{text-align:center;margin:0}
+  .inscr-ok h3{color:var(--wine);font-size:1.4rem;margin-bottom:.8rem;outline:0}
+  .inscr-ok ul{list-style:none;margin:0 0 1rem;font-weight:600}
+  .inscr-ok p{margin-bottom:1rem}
+  .inscr-pix{background:var(--cream-2);border-radius:14px;padding:1rem;margin-bottom:1rem}
+  .inscr-pix img{width:190px;height:190px;image-rendering:pixelated;border-radius:8px}
+  .inscr-pix textarea{display:block;width:100%;margin:.8rem 0 .4rem;padding:.6rem;border:1px solid #b9a5a8;border-radius:10px;font:.8rem monospace;resize:none;word-break:break-all}
   .aviso-form .aviso-hp{position:absolute;left:-9999px;width:1px;height:1px}
   .aviso-msg{margin:.8rem 0 0;font-weight:600}
   .aviso-msg:empty{display:none}
@@ -428,6 +445,8 @@
     .aviso-img~.aviso-body{padding:1rem 1rem .5rem}
     .aviso:not(.form-aberto) .aviso-img~.aviso-body>:not(.aviso-btn):not(.aviso-share){display:none}
     .form-aberto .aviso-img{display:none}
+    .inscr .inscr-aulas{grid-template-columns:1fr}
+    .aviso-in:not(:has(.aviso-img)) h2{font-size:1.55rem}
     .form-aberto .aviso-img~.aviso-body{padding:3.4rem 1.2rem 1rem}
   }
 </style>
@@ -788,6 +807,7 @@
 </div>
 
 <script src="/calendario.js"></script>
+<script src="/inscricao.js"></script>
 <script>
 /* ===== Conteúdo padrão (fallback) ===== */
 const FALLBACK_GALLERY=[
@@ -1060,7 +1080,7 @@ function showAviso(p){
   const n=new Date(), hoje=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
   if(p.exibir_ate&&hoje>p.exibir_ate)return;
   const key='aviso:'+p.titulo+'|'+(p.data||'');
-  try{if(sessionStorage.getItem(key))return;}catch(e){}
+  try{if(!rec&&sessionStorage.getItem(key))return;}catch(e){} // pelo link do evento, abre sempre
   const d=document.createElement('dialog');
   if(typeof d.showModal!=='function')return;
   d.className='aviso'; d.setAttribute('aria-label',p.titulo);
@@ -1072,6 +1092,9 @@ function showAviso(p){
   add('h2','',p.titulo,b);
   if(p.data)add('p','aviso-data',p.data,b);
   if(p.texto)add('p','aviso-txt',p.texto,b);
+  if(p.aulas&&p.aulas.length){d.classList.add('form-aberto');montaInscricao(p,d,b,add,INFO.whatsapp||FALLBACK_INFO.whatsapp||'');}
+  else formAviso();
+  function formAviso(){
   const wa='https://wa.me/'+(INFO.whatsapp||FALLBACK_INFO.whatsapp||'')+'?text='+encodeURIComponent(p.mensagem||INFO.whatsapp_msg||'Olá!');
   const a=add('button','aviso-btn',p.botao||'Me avise quando abrir',b); a.type='button';
   const fm=add('form','aviso-form','',b); fm.hidden=true;
@@ -1095,6 +1118,7 @@ function showAviso(p){
     if(falha){msg.textContent='Não foi possível registrar agora. ';const l=add('a','','Peça o aviso pelo WhatsApp',msg);l.href=wa;l.target='_blank';l.rel='noopener';}
     else msg.textContent=res.error||'Confira os dados e tente de novo.';
   };
+  }
   if(p.compartilhar){
     const s=add('a','aviso-share',p.compartilhar,b);
     const msg='*'+p.titulo+'*'+(p.data?'\n'+p.data:'')+'\n\nEscola de dança Elenice & Marcelo:\n'+location.origin+(p.link||'/');

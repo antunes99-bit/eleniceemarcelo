@@ -1,14 +1,16 @@
-// POST /api/aviso — "Me avise quando abrir" (pop-up da página inicial).
+// POST /api/aviso — inscrição ou "Me avise quando abrir" (pop-up da página inicial).
 // Repassa nome e WhatsApp para um Formulário Google, que grava em uma planilha no Drive da escola.
 // O ID e os campos abaixo são públicos (os mesmos que aparecem no formulário aberto).
 const FORM_ID = '1FAIpQLSfN_Bfh5P3ikBRGx6WBLpPL78U8m8R8CxzPg60Tu23Oudrn2w';
 const CAMPOS = { nome: 'entry.1646024741', whatsapp: 'entry.2141587961', evento: 'entry.575194979' };
+// Pergunta "Aulas" do formulário (resposta curta). Enquanto não existir, as aulas vão junto do nome, para não se perderem.
+const CAMPO_AULAS = '';
 
 export async function onRequestPost({ request }) {
   if (!FORM_ID) return json({ error: 'Inscrição indisponível no momento' }, 503);
   let f;
   try { f = await request.formData(); } catch (e) { return json({ error: 'Dados inválidos' }, 400); }
-  const v = k => ('' + (f.get(k) || '')).trim().slice(0, 120);
+  const v = (k, max = 120) => ('' + (f.get(k) || '')).trim().slice(0, max);
 
   // honeypot: campo invisível que humanos não preenchem
   if (v('site')) return json({ ok: true });
@@ -21,7 +23,9 @@ export async function onRequestPost({ request }) {
   if (fone.length < 10 || fone.length > 11) return json({ error: 'Informe um WhatsApp válido com DDD' }, 400);
 
   const body = new URLSearchParams();
-  body.set(CAMPOS.nome, nome);
+  const aulas = v('aulas', 500).replace(/\s+/g, ' ').replace(/^[=+\-@\s]+/, '');
+  body.set(CAMPOS.nome, aulas && !CAMPO_AULAS ? nome + ' | Aulas: ' + aulas : nome);
+  if (aulas && CAMPO_AULAS) body.set(CAMPO_AULAS, aulas);
   body.set(CAMPOS.whatsapp, '(' + fone.slice(0, 2) + ') ' + fone.slice(2, -4) + '-' + fone.slice(-4));
   body.set(CAMPOS.evento, v('evento').replace(/^[=+\-@\s]+/, ''));
   try {

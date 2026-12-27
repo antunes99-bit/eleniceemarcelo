@@ -13,8 +13,10 @@
     {
       "data": "20 a 29/01/2027",
       "titulo": "Oficinas de Janeiro",
-      "descricao": "Salve a data! Em breve, programação completa.",
-      "imagem": "/uploads/oficinas-de-janeiro-2027.jpeg"
+      "descricao": "Aulões 2027! Inscrições abertas para uma, várias ou todas as aulas: Qua 20/01 Samba iniciante; Qui 21/01 Bachata; Sex 22/01 Salsa; Seg 25/01 Soltinho; Ter 26/01 Sertanejo universitário; Qua 27/01 Zouk; Qui 28/01 Forró Estilizado; Sex 29/01 Samba iniciados.",
+      "imagem": "/uploads/oficinas-de-janeiro-2027.jpeg",
+      "link": "https://eleniceemarcelo.com.br/?recado=oficinas-de-janeiro",
+      "link_texto": "Quero me inscrever"
     },
     {
       "data": "12 e 13/03/2027",

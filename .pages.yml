@@ -68,6 +68,35 @@ content:
       - name: botao
         label: "Texto do botão"
         type: string
+      - name: aulas
+        label: "Aulas para escolher na inscrição (vazio = pop-up simples)"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{dia} {nome}"
+        fields:
+          - name: dia
+            label: "Dia (ex.: Qua 20/01)"
+            type: string
+          - name: nome
+            label: "Aula"
+            type: string
+      - name: valor_aula
+        label: "Valor de cada aula, só número (ex.: 40 ou 40.50)"
+        type: string
+      - name: valor_todas
+        label: "Valor para todas as aulas, só número"
+        type: string
+      - name: pix_chave
+        label: "Chave Pix (celular com +55, ex.: +5553999999999)"
+        type: string
+      - name: pix_nome
+        label: "Nome do titular do Pix"
+        type: string
+      - name: pix_cidade
+        label: "Cidade do titular do Pix"
+        type: string
       - name: mensagem
         label: "Mensagem pronta do WhatsApp"
         type: text

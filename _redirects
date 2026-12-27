@@ -3,3 +3,5 @@
 /admin/*   https://app.pagescms.org/antunes99-bit/eleniceemarcelo/main     302
 # Endereço novo da página da live (o WhatsApp guarda a prévia antiga de /live)
 /live27    /live    200
+# Endereço curto da inscrição nas Oficinas de Janeiro
+/auloes    /e/oficinas-de-janeiro    302
